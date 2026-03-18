@@ -1,0 +1,358 @@
+/* ============================================
+   subpage-styles.css
+   Shared styles for About & Learn More pages.
+   Extends steel-forge-styles.css.
+   Medieval palette: silver, gold, white, red.
+   ============================================ */
+
+/* ══════════════════════════════
+   BODY — allow scroll on subpages
+   since content is taller than index
+══════════════════════════════ */
+body {
+  height: auto;
+  max-height: none;
+  overflow: auto;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════
+   NAV — active state override
+   (HOME no longer default gold)
+══════════════════════════════ */
+nav a.nav-active {
+  color: var(--gold-light);
+}
+nav a.nav-active::before {
+  width: 60%;
+}
+nav a:first-child {
+  color: var(--silver-light);
+}
+nav a:first-child::before {
+  width: 0;
+}
+
+/* ══════════════════════════════
+   SUBPAGE MAIN
+   flex-start so card doesn't
+   get vertically squashed
+══════════════════════════════ */
+.subpage-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%,   rgba(139,26,26,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 0%   100%, rgba(201,168,76,0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 100% 100%, rgba(201,168,76,0.06) 0%, transparent 40%);
+}
+
+.subpage-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient( 45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.04) 0px, rgba(201,168,76,0.04) 1px, transparent 1px, transparent 40px);
+  pointer-events: none;
+}
+
+.subpage-main::after {
+  content: '❧';
+  position: absolute;
+  bottom: 28px; right: 36px;
+  font-size: 48px;
+  color: var(--crimson-deep);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════
+   SUBPAGE CARD
+   Same dark stone + gold/crimson
+   shadow treatment as index card.
+   Wider to hold 2-col layouts.
+══════════════════════════════ */
+.subpage-card {
+  background: linear-gradient(170deg, var(--stone-light) 0%, var(--stone-mid) 50%, var(--stone) 100%);
+  max-width: 860px;
+  width: 100%;
+  padding: 48px 64px 52px;
+  text-align: center;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,0.2),
+    0 0 0 4px rgba(139,26,26,0.15),
+    0 32px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(201,168,76,0.1);
+  animation: cardReveal 1s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Top gold ornament */
+.subpage-card::before {
+  content: '✦  ❖  ✦';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%) translateY(-55%);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 8px;
+  background: var(--stone-mid);
+  padding: 0 18px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(201,168,76,0.4);
+}
+
+/* Bottom gold ornament */
+.subpage-card::after {
+  content: '✦  ❖  ✦';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%) translateY(55%);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 8px;
+  background: var(--stone-mid);
+  padding: 0 18px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(201,168,76,0.4);
+}
+
+/* ══════════════════════════════
+   BOTTOM NAV LINKS
+   Two btn-learn buttons side by side
+══════════════════════════════ */
+.subpage-nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+/* Override btn-learn to work as <a> tag */
+a.btn-learn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════════
+   ABOUT PAGE STYLES
+══════════════════════════════════════════ */
+
+/* Two-column grid: portrait left, text right */
+.about-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 36px 48px;
+  text-align: left;
+  margin-top: 12px;
+  align-items: start;
+}
+
+/* ── PROFILE COLUMN ── */
+.about-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: portraitIn 0.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+
+.about-portrait {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  outline: 2px solid var(--crimson-deep);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 7px rgba(201,168,76,0.1),
+    0 10px 32px rgba(0,0,0,0.6),
+    inset 0 0 16px rgba(201,168,76,0.06);
+  background: linear-gradient(135deg, var(--stone-light) 0%, var(--stone-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.about-portrait:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow:
+    0 0 0 7px rgba(201,168,76,0.18),
+    0 20px 40px rgba(0,0,0,0.7),
+    0 0 20px rgba(201,168,76,0.2);
+}
+
+.about-portrait svg {
+  width: 60%;
+  height: 60%;
+  fill: var(--gold-dark);
+  opacity: 0.45;
+}
+
+.about-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold-pale);
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.about-role {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  text-align: center;
+  opacity: 0.75;
+}
+
+/* ── TEXT COLUMN ── */
+.about-text {
+  animation: cardReveal 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+}
+
+.about-subtitle {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  margin-top: 20px;
+  text-shadow: 0 0 12px rgba(201,168,76,0.25);
+}
+
+.about-text p {
+  font-family: 'IM Fell English', serif;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: #b0a898;
+  margin-bottom: 12px;
+}
+
+/* Values list */
+.about-values {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-values li {
+  font-family: 'IM Fell English', serif;
+  font-size: 14px;
+  color: var(--silver-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-values li strong {
+  color: var(--gold-light);
+}
+
+.value-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   LEARN MORE PAGE — SERVICES GRID
+══════════════════════════════════════════ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.service-item {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-left: 3px solid var(--crimson-deep);
+  padding: 24px 26px;
+  position: relative;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  animation: cardReveal 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.service-item:nth-child(1) { animation-delay: 0.10s; }
+.service-item:nth-child(2) { animation-delay: 0.20s; }
+.service-item:nth-child(3) { animation-delay: 0.30s; }
+.service-item:nth-child(4) { animation-delay: 0.40s; }
+
+.service-item:hover {
+  border-left-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+}
+
+/* Gold top-right corner accent on hover */
+.service-item::after {
+  content: '';
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 20px; height: 20px;
+  border-top: 1px solid var(--gold-dark);
+  border-right: 1px solid var(--gold-dark);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.service-item:hover::after { opacity: 1; }
+
+.service-icon {
+  font-size: 26px;
+  margin-bottom: 10px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(201,168,76,0.3));
+}
+
+.service-title {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.service-desc {
+  font-family: 'IM Fell English', serif;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #b0a898;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 700px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-profile { flex-direction: row; align-items: center; gap: 20px; }
+  .about-name, .about-role { text-align: left; }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subpage-card { padding: 36px 24px 44px; }
+  .subpage-nav-links { gap: 16px; }
+}

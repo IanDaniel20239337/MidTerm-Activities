@@ -1,0 +1,26 @@
+🗂️ How the Two Files Connect
+In steel-forge-studios.html, this single line inside <head> is what links everything:
+html<link rel="stylesheet" href="steel-forge-styles.css"/>
+The browser reads the HTML first, then fetches the CSS file and applies all the styles to the elements it finds. Without this line, the page would be completely unstyled plain text.
+
+📄 The HTML File — Structure
+The HTML is organized into 5 major sections:
+1. <head> — Invisible setup. Loads the Google Fonts (Cinzel Decorative, Cinzel, IM Fell English) and the external CSS. No visible content lives here.
+2. <header> — The top bar. Contains two things: the .logo-mark div (the shield shape with a sword SVG inside) and the .brand-name div (the studio name + tagline underneath). These are laid out side by side using display: flex in the CSS.
+3. <nav> — The navigation bar. Four plain <a> anchor tags. The CSS handles all the coloring, spacing, hover effects, and the gold underline animation — the HTML itself is just bare links.
+4. <main> — The content area. Contains the .card div, which holds everything visible in the center: the portraits, heading, divider, tagline, description, and button. The card also has several decorative helper elements — .card-corner spans for the fleur symbols and .card-border-left / .card-border-right divs for the side gradient lines.
+5. <footer> — One line of copyright text at the very bottom.
+
+🎨 The CSS File — How Styles Are Applied
+CSS Variables (:root) — At the very top, all colors are defined once as variables like --gold: #c9a84c and --crimson: #8b1a1a. Every other rule references these variables instead of hardcoding color values. This means if you wanted to change the gold tone, you'd only edit one line and it would update everywhere automatically.
+body styles — Sets the base font, background color, and the stone wall texture. The texture is made entirely with repeating-linear-gradient — no image file needed. It draws faint horizontal and vertical lines to simulate stone blocks.
+Header — Uses display: flex with align-items: center to vertically center the logo and brand name side by side. The ::before pseudo-element draws the gold shimmer line at the very top, and ::after places the decorative stars on the right — both without any extra HTML elements.
+Navigation — Each <a> link gets its gold underline from a ::before pseudo-element that starts at width: 0 and expands to width: 60% on :hover using a CSS transition. The first link stays permanently gold using nav a:first-child.
+Main background — Three overlapping radial-gradient layers create the subtle red glow at the top and gold warmth at the corners. The diamond lattice pattern comes from two repeating-linear-gradient lines crossing at 45° and -45°, both at very low opacity.
+The Card — The ::before and ::after pseudo-elements place the ✦ ❖ ✦ ornaments at the top and bottom edges. The card itself fades in on page load using a @keyframes cardReveal animation that starts transparent and slightly lower, then rises into place. The four .card-corner spans are positioned absolutely in each corner using .tl, .tr, .bl, .br classes.
+Portraits — Each .portrait is a circle made with border-radius: 50%. The gold border comes from border: 4px solid var(--gold). The staggered entrance animation works by giving each .portrait-wrap a different animation-delay (0.15s, 0.28s, 0.41s) so they pop in one after another instead of all at once.
+The Button — The crimson fill on hover isn't a background-color change — it's a ::before pseudo-element covering the whole button, hidden off to the left with transform: scaleX(0). On hover, it scales to full width (scaleX(1)) creating a sweeping fill effect. The diamond/arrow shape is made with clip-path: polygon(...) which cuts the corners into points.
+@media (max-width: 600px) — At the bottom of the CSS, this block overrides specific rules when the screen is smaller than 600px — shrinking font sizes, portrait sizes, and padding so everything fits on mobile without breaking.
+
+🔑 The Key Concept
+The HTML only describes what is on the page. The CSS describes how it looks. They stay separate, which makes it easy to redesign the whole page just by swapping the CSS file, without touching the HTML content at all.
